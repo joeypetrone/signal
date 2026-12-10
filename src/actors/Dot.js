@@ -26,19 +26,19 @@ export class Dot {
     this.speed = 0;
   }
 
-  update(move, dt) {
+  update(move, delta) {
     let targetSpeed = TUNING.maxSpeed * move.length();
     if (move.lengthSq() > 0) {
       const targetAngle = Phaser.Math.Angle.Wrap(move.angle());
       const angleDiff = Phaser.Math.Angle.GetShortestDistance(this.heading, targetAngle);
       targetSpeed *= Math.max(0, Math.cos(angleDiff));
-      this.heading = Phaser.Math.Angle.RotateTo(this.heading, targetAngle, TUNING.turnRate * dt);
+      this.heading = Phaser.Math.Angle.RotateTo(this.heading, targetAngle, TUNING.turnRate * delta);
       this.heading = Phaser.Math.Angle.Wrap(this.heading);
     }
     const blocked = this.rect.body.blocked;
     if (blocked.left || blocked.right) targetSpeed *= Math.abs(Math.sin(this.heading));
     if (blocked.up || blocked.down) targetSpeed *= Math.abs(Math.cos(this.heading));
-    const step = (this.speed < targetSpeed ? TUNING.accel : TUNING.decel) * dt;
+    const step = (this.speed < targetSpeed ? TUNING.accel : TUNING.decel) * delta;
     this.speed = approach(this.speed, targetSpeed, step);
     this.rect.body.setVelocity(Math.cos(this.heading) * this.speed, Math.sin(this.heading) * this.speed);
     this.rect.rotation = this.heading;
