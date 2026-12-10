@@ -2,7 +2,7 @@ import * as Phaser from 'phaser';
 import { WIDTH, HEIGHT, SCENES, COLORS, ACTIONS } from '../constants.js';
 import { label } from '../ui/label.js';
 import { enableSceneJump } from '../debug/sceneJump.js';
-import { Actions } from '../input/actions.js';
+import { Actions } from '../input/Actions.js';
 import { fitToCanvas } from '../display/camera.js';
 
 export class Title extends Phaser.Scene {

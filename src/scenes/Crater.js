@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { SCENES, ASSETS } from '../constants.js';
 import { enableSceneJump } from '../debug/sceneJump.js';
-import { Actions } from '../input/actions.js';
+import { Actions } from '../input/Actions.js';
 import { Dot } from '../actors/Dot.js';
 import { fitToCanvas, followSnapped } from '../display/camera.js';
 
