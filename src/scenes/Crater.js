@@ -3,6 +3,7 @@ import { SCENES, ASSETS } from '../constants.js';
 import { enableSceneJump } from '../debug/sceneJump.js';
 import { Actions } from '../input/Actions.js';
 import { Dot } from '../actors/Dot.js';
+import { Tracks } from '../effects/Tracks.js';
 import { fitToCanvas, followSnapped } from '../display/camera.js';
 
 export class Crater extends Phaser.Scene {
@@ -14,6 +15,7 @@ export class Crater extends Phaser.Scene {
     const map = this.make.tilemap({ key: ASSETS.MAP });
     const tiles = map.addTilesetImage('crater', ASSETS.TILESET);
     map.createLayer('ground', tiles);
+    const tracks = new Tracks(this, map.widthInPixels, map.heightInPixels);
     this.walls = map.createLayer('walls', tiles);
     this.walls.setCollisionByProperty({ collides: true });
 
@@ -29,7 +31,7 @@ export class Crater extends Phaser.Scene {
     this.actions = new Actions(this);
 
     const dotStart = map.findObject('objects', o => o.name === 'dotStart');
-    this.dot = new Dot(this, dotStart.x, dotStart.y);
+    this.dot = new Dot(this, dotStart.x, dotStart.y, tracks);
     this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
     fitToCanvas(this);
     followSnapped(this, this.dot.rect);
