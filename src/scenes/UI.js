@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
-import { WIDTH, SCENES, COLORS } from '../constants.js';
-import { label } from '../ui/label.js';
+import { SCENES } from '../constants.js';
 import { fitToCanvas } from '../display/camera.js';
+import { MessageBox } from '../ui/MessageBox.js';
 
 export class UI extends Phaser.Scene {
   constructor() {
@@ -10,7 +10,11 @@ export class UI extends Phaser.Scene {
 
   create() {
     fitToCanvas(this);
-    this.add.rectangle(WIDTH / 2, 150, 304, 44, COLORS.night).setStrokeStyle(1, COLORS.pale);
-    label(this, 16, 136, 'Hello from HOME').setOrigin(0);
+    this.messageBox = new MessageBox(this);
+    this.messageBox.show('Hello from HOME');
+  }
+
+  update(time, delta) {
+    this.messageBox.update(delta / 1000);
   }
 }
