@@ -5,6 +5,7 @@ import { Boot } from './scenes/Boot.js';
 import { Title } from './scenes/Title.js';
 import { Crater } from './scenes/Crater.js';
 import { Ending } from './scenes/Ending.js';
+import { UI } from './scenes/UI.js';
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
@@ -24,7 +25,7 @@ const game = new Phaser.Game({
     default: 'arcade',
     arcade: { debug: import.meta.env.DEV },
   },
-  scene: [Boot, Title, Crater, Ending],
+  scene: [Boot, Title, Crater, Ending, UI],
 });
 
 game.events.once(Phaser.Core.Events.READY, () => enableIntegerScaling(game));

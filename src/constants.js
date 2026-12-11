@@ -7,6 +7,7 @@ export const SCENES = {
   TITLE: 'Title',
   CRATER: 'Crater',
   ENDING: 'Ending',
+  UI: 'UI',
 };
 
 export const ACTIONS = {

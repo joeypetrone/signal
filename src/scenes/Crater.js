@@ -37,6 +37,9 @@ export class Crater extends Phaser.Scene {
     followSnapped(this, this.dot.rect);
     this.physics.add.collider(this.dot.rect, this.walls);
 
+    this.scene.launch(SCENES.UI);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scene.stop(SCENES.UI));
+
     enableSceneJump(this);
   }
 
