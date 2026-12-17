@@ -27,6 +27,9 @@ export class Actions {
     this.wasDown = {};
     this.move = new Phaser.Math.Vector2();
     this.stick = new Phaser.Math.Vector2();
+    // Counts buttons already held when the scene starts as held, so
+    // the press that started this scene doesn't also count here.
+    this.update();
   }
 
   update() {
