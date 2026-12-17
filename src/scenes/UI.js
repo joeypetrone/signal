@@ -12,7 +12,7 @@ export class UI extends Phaser.Scene {
   create() {
     fitToCanvas(this);
     this.messageBox = new MessageBox(this);
-    this.messageBox.show('HOMEBASE', "Scout has not reported in since morning. Last known position: the crater rim. I'll be here to help guide your journey. Please locate Scout and return before dark.");
+    this.messageBox.show('HOMEBASE', "Scout has not reported in since sunset yesterday. Last known position: the crater rim. I'll be here to help guide your journey. Please locate Scout and return before dark.");
     this.actions = new Actions(this);
   }
 

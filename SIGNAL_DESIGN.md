@@ -2,7 +2,7 @@
 
 ## Pitch
 
-**Signal** is a short browser game about a small repair rover named Dot. Scout, an older survey robot, went silent three days ago somewhere in a nearby crater on Mars. Dot drives out to bring her home.
+**Signal** is a short browser game about a small repair rover named Dot. Scout, an older survey robot, went silent at sunset yesterday somewhere in a nearby crater on Mars. Dot drives out to bring her home.
 
 The player drives across one crater, follows Scout's tire tracks, finds her short logs along the way, and solves two small physical puzzles to reach the ridge where she was last seen. There's no combat. It ends with both robots watching a blue Martian sunset, then a mysterious new signal.
 
