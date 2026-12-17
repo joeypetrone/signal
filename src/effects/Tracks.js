@@ -8,8 +8,8 @@ export class Tracks {
     this.texture = scene.add.renderTexture(0, 0, width, height).setOrigin(0);
   }
 
-  stamp(x, y) {
-    this.texture.fill(COLORS.groundDark, ALPHA, Math.round(x - SIZE / 2), Math.round(y - SIZE / 2), SIZE, SIZE);
+  stamp(x, y, alpha = ALPHA) {
+    this.texture.fill(COLORS.groundDark, alpha, Math.round(x - SIZE / 2), Math.round(y - SIZE / 2), SIZE, SIZE);
     this.texture.render();
   }
 }

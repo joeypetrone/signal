@@ -6,6 +6,7 @@ import { Dot } from '../actors/Dot.js';
 import { Tracks } from '../effects/Tracks.js';
 import { fitToCanvas, followSnapped } from '../display/camera.js';
 import { LOGS } from '../data/logs.js';
+import { drawScoutTrail } from '../effects/scoutTrail.js';
 
 export class Crater extends Phaser.Scene {
   constructor() {
@@ -17,6 +18,7 @@ export class Crater extends Phaser.Scene {
     const tiles = map.addTilesetImage('crater', ASSETS.TILESET);
     map.createLayer('ground', tiles);
     const tracks = new Tracks(this, map.widthInPixels, map.heightInPixels);
+    drawScoutTrail(map, tracks);
     this.walls = map.createLayer('walls', tiles);
     this.walls.setCollisionByProperty({ collides: true });
 
