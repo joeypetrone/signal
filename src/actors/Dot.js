@@ -21,9 +21,9 @@ function approach(current, target, step) {
 export class Dot {
   constructor(scene, x, y, tracks) {
     this.scene = scene;
-    this.rect = scene.add.rectangle(x, y, SIZE, SIZE, COLORS.dot);
+    this.rect = scene.add.rectangle(x, y, SIZE, SIZE, COLORS.dot).setDepth(1);
     scene.physics.add.existing(this.rect);
-    this.nose = scene.add.rectangle(x, y, 6, 2, COLORS.pale);
+    this.nose = scene.add.rectangle(x, y, 6, 2, COLORS.pale).setDepth(1);
     this.heading = 0;
     this.speed = 0;
     this.tracks = tracks;

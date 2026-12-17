@@ -1,10 +1,11 @@
 import * as Phaser from 'phaser';
-import { SCENES, ASSETS } from '../constants.js';
+import { SCENES, ASSETS, COLORS } from '../constants.js';
 import { enableSceneJump } from '../debug/sceneJump.js';
 import { Actions } from '../input/Actions.js';
 import { Dot } from '../actors/Dot.js';
 import { Tracks } from '../effects/Tracks.js';
 import { fitToCanvas, followSnapped } from '../display/camera.js';
+import { LOGS } from '../data/logs.js';
 
 export class Crater extends Phaser.Scene {
   constructor() {
@@ -42,6 +43,26 @@ export class Crater extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scene.stop(SCENES.UI));
 
     enableSceneJump(this);
+    this.addLogs(map);
+  }
+
+  addLogs(map) {
+    const read = new Set();
+    const points = map.filterObjects('objects', (o) => o.name.startsWith('log'));
+
+    for (const point of points) {
+      const marker = this.add.rectangle(point.x, point.y, 4, 4, COLORS.dot);
+
+      const zone = this.add.zone(point.x, point.y, 16, 16);
+      this.physics.add.existing(zone, true);
+
+      this.physics.add.overlap(this.dot.rect, zone, () => {
+        if (read.has(point.name)) return;
+        read.add(point.name);
+        marker.setFillStyle(COLORS.pale);
+        this.ui.messageBox.show('SCOUT', LOGS[point.name]);
+      });
+    }
   }
 
   update(time, delta) {
