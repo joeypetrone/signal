@@ -38,6 +38,7 @@ export class Crater extends Phaser.Scene {
     this.physics.add.collider(this.dot.rect, this.walls);
 
     this.scene.launch(SCENES.UI);
+    this.ui = this.scene.get(SCENES.UI);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scene.stop(SCENES.UI));
 
     enableSceneJump(this);
@@ -45,6 +46,8 @@ export class Crater extends Phaser.Scene {
 
   update(time, delta) {
     this.actions.update();
-    this.dot.update(this.actions.move, delta / 1000);
+    const boxOpen = this.ui.messageBox?.isOpen;
+    const move = boxOpen ? Phaser.Math.Vector2.ZERO : this.actions.move;
+    this.dot.update(move, delta / 1000);
   }
 }
