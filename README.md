@@ -1,6 +1,6 @@
 # Signal
 
-A short top-down exploration game. Dot, a small repair rover, drives across a Martian crater to find Scout, a survey robot that went quiet three days ago.
+A short top-down exploration game. Dot, a small repair rover, drives across a Martian crater to find Scout, a survey robot that went quiet at sunset yesterday.
 
 Built with Phaser 4 and Vite. Native resolution is 320×180, scaled by whole numbers.
 
